@@ -1,0 +1,134 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Rawayat — earthy, warm, traditional desi */
+    --background: 38 40% 96%;
+    --foreground: 25 35% 12%;
+
+    --card: 38 50% 98%;
+    --card-foreground: 25 35% 12%;
+
+    --popover: 38 50% 98%;
+    --popover-foreground: 25 35% 12%;
+
+    /* Deep saffron / curry */
+    --primary: 22 78% 38%;
+    --primary-foreground: 38 50% 98%;
+    --primary-glow: 28 90% 55%;
+
+    /* Cream */
+    --secondary: 36 45% 90%;
+    --secondary-foreground: 25 40% 18%;
+
+    --muted: 36 30% 92%;
+    --muted-foreground: 25 15% 38%;
+
+    /* Antique gold */
+    --accent: 38 65% 48%;
+    --accent-foreground: 25 35% 12%;
+
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 38 50% 98%;
+
+    --border: 32 25% 82%;
+    --input: 32 25% 85%;
+    --ring: 22 78% 38%;
+
+    --radius: 0.75rem;
+
+    --gradient-warm: linear-gradient(135deg, hsl(22 78% 38%) 0%, hsl(15 70% 28%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(38 75% 55%) 0%, hsl(28 80% 48%) 100%);
+    --gradient-overlay: linear-gradient(180deg, hsl(25 40% 8% / 0.2) 0%, hsl(25 40% 8% / 0.85) 100%);
+    --gradient-cream: linear-gradient(180deg, hsl(38 45% 94%) 0%, hsl(36 40% 88%) 100%);
+
+    --shadow-warm: 0 20px 60px -20px hsl(22 78% 25% / 0.4);
+    --shadow-gold: 0 10px 40px -10px hsl(38 75% 45% / 0.45);
+    --shadow-card: 0 8px 30px -8px hsl(25 40% 15% / 0.18);
+
+    --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .dark {
+    --background: 25 30% 8%;
+    --foreground: 38 40% 95%;
+    --card: 25 30% 11%;
+    --card-foreground: 38 40% 95%;
+    --popover: 25 30% 11%;
+    --popover-foreground: 38 40% 95%;
+    --primary: 28 85% 55%;
+    --primary-foreground: 25 35% 10%;
+    --secondary: 25 25% 16%;
+    --secondary-foreground: 38 40% 95%;
+    --muted: 25 20% 18%;
+    --muted-foreground: 36 20% 65%;
+    --accent: 38 70% 55%;
+    --accent-foreground: 25 35% 10%;
+    --border: 25 20% 22%;
+    --input: 25 20% 22%;
+    --ring: 28 85% 55%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv01";
+  }
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Cormorant Garamond', serif;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-warm { background: var(--gradient-warm); }
+  .bg-gradient-gold { background: var(--gradient-gold); }
+  .bg-gradient-cream { background: var(--gradient-cream); }
+  .shadow-warm { box-shadow: var(--shadow-warm); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .transition-smooth { transition: all 0.4s var(--transition-smooth); }
+
+  .text-balance { text-wrap: balance; }
+
+  /* Subtle Mughal/truck-art pattern */
+  .pattern-mughal {
+    background-image:
+      radial-gradient(circle at 1px 1px, hsl(var(--accent) / 0.18) 1px, transparent 0);
+    background-size: 24px 24px;
+  }
+
+  .steam {
+    position: absolute;
+    width: 8px;
+    height: 60px;
+    background: linear-gradient(to top, hsl(0 0% 100% / 0.5), transparent);
+    border-radius: 50%;
+    filter: blur(6px);
+    animation: steam-rise 3s ease-in infinite;
+  }
+  @keyframes steam-rise {
+    0% { transform: translateY(0) scale(1); opacity: 0; }
+    20% { opacity: 0.7; }
+    100% { transform: translateY(-100px) scale(2); opacity: 0; }
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up { animation: fade-up 0.8s var(--transition-smooth) both; }
+
+  @keyframes float-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .animate-float { animation: float-slow 6s ease-in-out infinite; }
+}
